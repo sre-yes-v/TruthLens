@@ -12,3 +12,11 @@ def image_bytes(size=(800, 600), fmt="JPEG"):
     buf = io.BytesIO()
     Image.new("RGB", size, (10,20,30)).save(buf, fmt)
     return buf.getvalue()
+
+def make_image(path, size=(800, 600), fmt="JPEG", exif=None, **save_kwargs):
+    img = Image.new("RGB", size, (120, 140, 160))
+    kwargs = dict(save_kwargs)
+    if exif is not None:
+        kwargs["exif"] = exif
+    img.save(path, fmt, **kwargs)
+    return path

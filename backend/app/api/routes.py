@@ -9,6 +9,8 @@ from PIL import Image
 from app import config, store
 from app.errors import ApiError
 
+from app.engines.metadata import analyze_metadata
+
 router = APIRouter(prefix="/api/v1")
 
 def _validate_image(data: bytes, declared_mime: str | None) -> str:
@@ -86,3 +88,11 @@ def delete_session(session_id: str):
     session = _session_or_404(session_id)
     Path(session["path"]).unlink(missing_ok=True)
     store.delete_session(session_id)
+
+
+# Temporary development route
+@router.get("/dev/metadata/{session_id}")
+def dev_metadata(session_id: str):
+    session = _session_or_404(session_id)
+    return analyze_metadata(Path(session["path"]), 
+session["original_filename"])
