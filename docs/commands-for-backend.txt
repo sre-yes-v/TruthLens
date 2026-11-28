@@ -1,3 +1,6 @@
-venv\Scripts\activate
+to enable python environment : venv\Scripts\activate
 
-uvicorn app.main:app --reload --port 8000
+to run the project : uvicorn app.main:app --reload --port 8000
+
+
+for testing :python -m pytest -q
